@@ -53,7 +53,7 @@ Remove dependencies that are no longer needed and clean the package cache:
 
 ```bash
 sudo apt -y autoremove --purge
-sudo apt -y clean
+sudo apt -y clean && sudo apt -y autoclean
 ```
 
 Run the package search again to confirm that LibreOffice packages are gone:
@@ -94,24 +94,8 @@ Remove dependencies that are no longer needed and clean the package cache:
 
 ```bash
 sudo apt -y autoremove --purge
-sudo apt -y clean
-```
-
-## 2.3 Remove unnecessary packages and cache files
-
-Use APT to remove orphaned packages and their configuration files:
-
-```bash
-sudo apt -y autoremove --purge
-```
-
-Then clean cached package files:
-
-```bash
 sudo apt -y clean && sudo apt -y autoclean
 ```
-
-These commands can free disk space, but review APT's proposed changes before confirming any package removal.
 
 * * *
 

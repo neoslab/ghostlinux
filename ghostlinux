@@ -497,6 +497,7 @@ cleanup()
         if userconfirm "Purge all LibreOffice packages?";
         then
             aptpurge 'libreoffice*' --autoremove
+            aptautoremove && aptclean && aptautoclean
             rm -rf "$HOME/.config/libreoffice" "$HOME/.cache/libreoffice" "$HOME/.local/share/libreoffice"
             log "LibreOffice packages removed"
         fi
@@ -507,15 +508,13 @@ cleanup()
     if userconfirm "Purge all HPlip packages?";
     then
         aptpurge 'hplip' --autoremove
+        aptautoremove && aptclean && aptautoclean
         log "HPlip packages removed"
     fi
 
     log "Update|upgrade|dist-upgrade the system"
     aptupdate && aptupgrade && aptupgrade
     
-    log "Cleaning orphaned packages and cache"
-    aptautoremove && aptclean && aptautoclean
-
     # Sleep 10 seconds
     sleeptime 10 "Wait"
 }
