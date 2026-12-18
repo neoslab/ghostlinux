@@ -1042,10 +1042,10 @@ hackingtools()
         # Wpscan package
         gem install --user-install wpscan
 
-        grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.bashrc" 2>/dev/null || echo "export PATH=\"$gembin:\$PATH\"" >> "$HOME/.bashrc"
+        grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.bashrc" 2>/dev/null || echo "\n# Gem path\nexport PATH=\"$gembin:\$PATH\"" >> "$HOME/.bashrc"
         if [[ -f "$HOME/.zshrc" ]];
         then
-            grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.zshrc" || echo "export PATH=\"$gembin:\$PATH\"" >> "$HOME/.zshrc"
+            grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.zshrc" || echo "\n# Gem path\nexport PATH=\"$gembin:\$PATH\"" >> "$HOME/.zshrc"
         fi        
         log "Wpscan installed"
 

@@ -939,8 +939,8 @@ rm -f /tmp/burpsuite
 ```bash
 gem install --user-install wpscan
 GEMBIN="$(ruby -e 'puts Gem.user_dir + "/bin"')"
-grep -qxF "export PATH=\"$GEMBIN:\$PATH\"" ~/.bashrc || echo "export PATH=\"$GEMBIN:\$PATH\"" >> ~/.bashrc
-grep -qxF "export PATH=\"$GEMBIN:\$PATH\"" ~/.zshrc || echo "export PATH=\"$GEMBIN:\$PATH\"" >> ~/.zshrc
+grep -qxF "export PATH=\"$GEMBIN:\$PATH\"" ~/.bashrc || echo "\n# Gem path\nexport PATH=\"$GEMBIN:\$PATH\"" >> ~/.bashrc
+grep -qxF "export PATH=\"$GEMBIN:\$PATH\"" ~/.zshrc || echo "\n# Gem path\nexport PATH=\"$GEMBIN:\$PATH\"" >> ~/.zshrc
 export PATH="$GEMBIN:$PATH"
 wpscan --version
 ```
