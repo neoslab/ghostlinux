@@ -87,7 +87,7 @@ HPLIP (HP Linux Imaging and Printing) provides drivers and utilities for HP prin
 To completely remove the HPLIP packages from your system, run the following command:
 
 ```bash
-sudo apt -y purge 'hplip hplip-data hplip-gui printer-driver-hpcups printer-driver-postscript-hp'
+sudo apt -y purge 'hplip*'
 ```
 
 Finally, remove leftover Snap directories:
