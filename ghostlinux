@@ -543,11 +543,17 @@ removesnap()
             runexec snap remove --purge snapd
             aptpurge snapd --autoremove
             rm -rf "$HOME/snap" "/snap" "/var/snap" "/var/lib/snapd" "/var/cache/snapd"
+
+            runexec bash -c '
+            set -euo pipefail
+            rm -f "/root/snap"
+            '
+
             log "Snap packages removed"
         fi
     fi
 
-    if userconfirm "Add APT pin to prevent snapd reinstallation?";
+    if userconfirm "Prevent snapd reinstallation?";
     then
         wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/etc/apt/preferences.d/snapd" -O- | runexec tee "/etc/apt/preferences.d/snapd" > /dev/null
         aptupdate
@@ -595,8 +601,6 @@ tweakperfs()
     fi
 
     log "Current memory/swap state:"
-    free -h || true
-    swapon --show || true
     log "Current swappiness: $(cat "/proc/sys/vm/swappiness")"
 
     if [[ "$rambytes" -gt 17179869184 ]] && getdisk;
@@ -605,16 +609,11 @@ tweakperfs()
         log "High-performance hardware detected"
         log "Conditions satisfied: Physical machine, RAM > 16 GiB, SSD"
 
-        if userconfirm "Download and apply 99-lowswap.conf?";
+        if userconfirm "Download and apply 99-swappiness.conf?";
         then
             wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/etc/sysctl.d/99-swappiness.conf" -O- | runexec tee "/etc/sysctl.d/99-swappiness.conf" > /dev/null
             runexec sysctl --system
-
             log "Low-swappiness configuration applied"
-            for k in vm.swappiness vm.vfs_cache_pressure;
-            do
-                printf '  %-30s = %s\n' "$k" "$(sysctl -n "$k" 2>/dev/null || echo '?')"
-            done
         fi
 
     else
@@ -1054,12 +1053,12 @@ hackingtools()
         aptinstall cadaver dirb dirsearch ffuf gobuster httrack hurl nikto sqlmap wafw00f wapiti websploit weevely wfuzz whatweb
         log "Native web analysis packages installed"
 
-        # Burpsuite package
+        # BurpSuite package
         wget -qO "/tmp/burpsuite.sh" "https://portswigger.net/burp/releases/download?product=community&type=Linux"
         chmod +x "/tmp/burpsuite.sh"
-        runexec "/tmp/burpsuite.sh" || warn "Burp Suite installer returned non-zero"
+        runexec "/tmp/burpsuite.sh" || warn "BurpSuite installer returned non-zero"
         rm -f "/tmp/burpsuite.sh"
-        log "Burpsuite installed"
+        log "BurpSuite installed"
 
         # Define `gembin`
         local gembin
@@ -1306,7 +1305,7 @@ finalization()
     then
         runexec mv "$burpsrc" "/usr/share/applications/burpsuite.desktop"
         runexec chmod 644 "/usr/share/applications/burpsuite.desktop"
-        log "Burpsuite desktop launcher fixed"
+        log "BurpSuite desktop launcher fixed"
     fi
 
     # Define `edbsrc`
