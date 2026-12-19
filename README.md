@@ -1373,6 +1373,12 @@ chmod +x ghostlinux
 ./ghostlinux
 ```
 
+### Completion
+
+**GhostLinux setup complete!**
+
+Your Ubuntu system is now transformed into a professional, developer-optimized workstation. You have full support for programming in multiple languages, secure communication tools, cloud synchronization, privacy protection, and a visually appealing terminal. From software development to cybersecurity analysis, this configuration ensures both flexibility and long-term stability for your daily workflow.
+
 * * *
 
 # 14. Extras and GNOME desktop customization
@@ -1442,11 +1448,17 @@ Open the Extensions application or Extension Manager to enable, disable, configu
 
 * * *
 
-## Completion
+## Contributing
 
-**GhostLinux setup complete!**
+Contributions are welcome! Please follow these steps:
 
-Your Ubuntu system is now transformed into a professional, developer-optimized workstation. You have full support for programming in multiple languages, secure communication tools, cloud synchronization, privacy protection, and a visually appealing terminal. From software development to cybersecurity analysis, this configuration ensures both flexibility and long-term stability for your daily workflow.
+1. Fork the repository.
+2. Create a new branch (`git checkout -b feature/your-feature`).
+3. Make your changes and commit them (`git commit -m "Add your feature"`).
+4. Push to your branch (`git push origin feature/your-feature`).
+5. Open a pull request with a clear description of your changes.
+
+Ensure your code follows standard Bash scripting practices and includes appropriate tests.
 
 * * *
 
@@ -1458,4 +1470,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Contact
 
-For any issues, suggestions, or questions regarding the project, please open a new issue on the official GitHub repository or reach out directly to the maintainer through the [GitHub Issues](issues) page for further assistance and follow-up.
+For any issues, suggestions, or questions regarding the project, please open a new issue on the official GitHub repository or reach out through the [GitHub Issues](issues) page for further assistance and follow-up.
