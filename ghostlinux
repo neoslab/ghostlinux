@@ -505,14 +505,15 @@ cleanup()
         log "No LibreOffice packages installed"
     fi
 
-    if userconfirm "Purge all HPlip packages?";
+    if userconfirm "Purge all HPLIP packages?";
     then
+        runexec rm -rf "/usr/share/hplip"
+        runexec rm -rf "/usr/share/ppd/hplip"
         aptpurge 'hplip*' --autoremove
         aptautoremove && aptclean && aptautoclean
-        runexec rm -rf "/usr/share/hplip"
         runexec rm -f "/etc/hp/hplip.conf"
         runexec rm -f "/etc/sane.d/dll.d/hplip"
-        log "HPlip packages removed"
+        log "HPLIP packages removed"
     fi
 
     log "Update|upgrade|dist-upgrade the system"
