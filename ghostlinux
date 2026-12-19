@@ -546,7 +546,7 @@ removesnap()
 
             runexec bash -c '
             set -euo pipefail
-            rm -f "/root/snap"
+            rm -rf "/root/snap"
             '
 
             log "Snap packages removed"
