@@ -16,8 +16,8 @@ alias la='exa -la --icons'
 alias tree='tree -C'
 source $ZSH/oh-my-zsh.sh
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-if [[ -f "~/.p10k.zsh" ]];
+# To customize prompt, run `p10k configure` or edit /root/.p10k.zsh.
+if [[ -f "/root/.p10k.zsh" ]];
 then
-    source "~/.p10k.zsh"
+    source "/root/.p10k.zsh"
 fi

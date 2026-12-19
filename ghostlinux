@@ -783,7 +783,7 @@ libspacks()
         python3-sqlalchemy python3-tk python3-torch python3-tqdm python3-venv python3-yaml python3-zipp
         log "Python3 and Python3 libraries installed"
 
-        if userconfirm "Install python-is-python3 compatibility package?";
+        if userconfirm "Install Python3 compatibility package?";
         then
             aptinstall python-is-python3
             log "Python-is-python3 installed"
@@ -1203,7 +1203,6 @@ extrasapps()
         cp -r "/tmp/jetbrains-toolbox-ext/." "$HOME/.local/share/JetBrains/Toolbox/"
         rm -rf "/tmp/jetbrains-toolbox.tar.gz" "/tmp/jetbrains-toolbox-ext"
         nohup "$HOME/.local/share/JetBrains/Toolbox/bin/jetbrains-toolbox" >/dev/null 2>&1 &
-        rm -f "$HOME/.config/autostart/jetbrains-toolbox.desktop"
         log "JetBrains Toolbox installed"
     fi
 

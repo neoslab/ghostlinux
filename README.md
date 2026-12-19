@@ -1256,12 +1256,6 @@ Launch JetBrains Toolbox in the background:
 nohup "$HOME/.local/share/JetBrains/Toolbox/bin/jetbrains-toolbox" >/dev/null 2>&1 &
 ```
 
-Delete JetBrains Toolbox autostart:
-
-```bash
-rm -f "$HOME/.config/autostart/jetbrains-toolbox.desktop"
-```
-
 ## 11.11 Install Rclone and Rclone Browser
 
 Download and run the official Rclone installation script, then install Rclone Browser from APT and clean up `/tmp`:
@@ -1381,15 +1375,86 @@ chmod +x ghostlinux
 
 * * *
 
+# 14. Extras and GNOME desktop customization
+
+This section contains additional desktop improvements and optional GNOME Shell extensions. These changes are intended to improve application navigation, desktop organization, and access to common locations and extension settings.
+
+## 14.1 Disable JetBrains Toolbox autostart
+
+JetBrains Toolbox can remain installed and available from the application menu without launching automatically when you log in.
+
+The recommended method is to open **JetBrains Toolbox**, open its **Settings**, and disable the option to launch Toolbox at login (the wording may vary by version).
+
+If Toolbox still starts automatically, inspect its user-level autostart entries:
+
+```bash
+ls -la ~/.config/autostart/
+```
+
+Look for a desktop entry associated with JetBrains Toolbox. To disable a confirmed Toolbox entry without deleting it, add or update the `Hidden=true` setting in that entry:
+
+```ini
+[Desktop Entry]
+Hidden=true
+```
+
+Only modify the confirmed JetBrains Toolbox autostart entry. Do not remove unrelated startup applications.
+
+## 14.2 Install GNOME Shell extensions
+
+Install the following GNOME Shell extensions to improve application navigation and desktop management:
+
+| Extension | Purpose |
+| --- | --- |
+| [Alphabetical App Grid](https://extensions.gnome.org/extension/4269/alphabetical-app-grid/) | Sorts applications alphabetically in the application grid. |
+| [Applications Menu](https://extensions.gnome.org/extension/6/applications-menu/) | Adds a categorized applications menu to the top panel. |
+| [User Themes](https://extensions.gnome.org/extension/19/user-themes/) | Allows GNOME Shell themes to be loaded from the user's theme directory. |
+| [Extension List](https://extensions.gnome.org/extension/3088/extension-list/) | Provides quick access to installed GNOME Shell extensions from the panel. |
+| [Places Status Indicator](https://extensions.gnome.org/extension/8/places-status-indicator/) | Adds quick navigation to common folders and locations. |
+
+### Install using Extension Manager
+
+The GNOME Extension Manager is installed in the GNOME utilities section of this guide. Open **Extension Manager**, search for each extension by name, and install it.
+
+Alternatively, open each link above in a browser with GNOME Shell browser integration configured. Use the extension's switch on its GNOME Extensions page to install and enable it.
+
+### Verify installed extensions
+
+List the extensions available to the current user:
+
+```bash
+gnome-extensions list
+```
+
+Check whether a specific extension is enabled:
+
+```bash
+gnome-extensions info alphabetical-app-grid@...
+```
+
+The extension UUID shown by `gnome-extensions list` is authoritative; use that exact UUID when checking or managing an extension. Extension availability and compatibility depend on the installed GNOME Shell version.
+
+### Manage extensions
+
+Open the Extensions application or Extension Manager to enable, disable, configure, or remove extensions. After installing or changing extensions, follow any restart or re-login prompt shown by GNOME.
+
+> **Compatibility note:** GNOME Shell extensions are version-dependent. Check each extension's compatibility with your installed GNOME Shell version before installing it. If an extension is incompatible, do not force-enable it.
+
+* * *
+
 ## Completion
 
 **GhostLinux setup complete!**
 
 Your Ubuntu system is now transformed into a professional, developer-optimized workstation. You have full support for programming in multiple languages, secure communication tools, cloud synchronization, privacy protection, and a visually appealing terminal. From software development to cybersecurity analysis, this configuration ensures both flexibility and long-term stability for your daily workflow.
 
+* * *
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+* * *
 
 ## Contact
 
