@@ -1287,7 +1287,7 @@ Install Evolution along with the Exchange Web Services (EWS) plugin:
 sudo apt -y install evolution evolution-ews
 ```
 
-## 11.14 Install system maintenance utilities
+## 11.14 Install maintenance utilities
 
 The following commands download and install the system maintenance scripts, making them executable from any terminal session:
 

@@ -1228,7 +1228,7 @@ extrasapps()
         log "Evolution (+EWS) installed"
     fi
 
-    if userconfirm "Install maintenance utility?";
+    if userconfirm "Install maintenance utilities?";
     then
         wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/refs/heads/main/usr/local/bin/dockwasher" | runexec tee "/usr/local/bin/dockwasher" >/dev/null
         runexec chmod +x "/usr/local/bin/dockwasher"
