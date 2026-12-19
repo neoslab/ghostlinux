@@ -659,7 +659,6 @@ ssdtrim()
 firewallconf()
 {
     hdr "=== Section 6: Harden network with UFW ==="
-    runexec ufw status verbose || true
     if userconfirm "Set default deny incoming / allow outgoing and enable UFW?";
     then
         runexec ufw default deny incoming
