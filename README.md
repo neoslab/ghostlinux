@@ -1418,6 +1418,7 @@ Install the following GNOME Shell extensions to improve application navigation a
 | [Extension List](https://extensions.gnome.org/extension/3088/extension-list/) | Provides quick access to installed GNOME Shell extensions from the panel. |
 | [Places Status Indicator](https://extensions.gnome.org/extension/8/places-status-indicator/) | Adds quick navigation to common folders and locations. |
 | [eNet Speed](https://extensions.gnome.org/extension/10716/enet-speed/) | Live network speed in the top panel with accurate per-day bandwidth tracking. |
+| [Transparent Windows](https://extensions.gnome.org/extension/9027/transparent-windows/) | Adjust the transparency of active and inactive windows seperately. |
 
 ### Install using Extension Manager
 
