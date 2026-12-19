@@ -154,10 +154,8 @@ Finally, remove leftover Snap directories:
 
 ```bash
 sudo rm -rf ~/snap /snap /var/snap /var/lib/snapd /var/cache/snapd
-sudo bash -c '
-set -euo pipefail
-rm -rf "/root/snap"
-'
+sudo -s
+sudo rm -rf /root/snap
 ```
 
 > **Warning:** These steps remove Snap applications and data. Make sure you have backed up anything you want to keep. The bulk-removal command should be reviewed before running.
