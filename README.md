@@ -1417,7 +1417,7 @@ Install the following GNOME Shell extensions to improve application navigation a
 | [User Themes](https://extensions.gnome.org/extension/19/user-themes/) | Allows GNOME Shell themes to be loaded from the user's theme directory. |
 | [Extension List](https://extensions.gnome.org/extension/3088/extension-list/) | Provides quick access to installed GNOME Shell extensions from the panel. |
 | [Places Status Indicator](https://extensions.gnome.org/extension/8/places-status-indicator/) | Adds quick navigation to common folders and locations. |
-| [eNet Speed](https://extensions.gnome.org/extension/10716/enet-speed/) | Live network speed in the top panel with accurate per-day bandwidth tracking, history, and export. |
+| [eNet Speed](https://extensions.gnome.org/extension/10716/enet-speed/) | Live network speed in the top panel with accurate per-day bandwidth tracking. |
 
 ### Install using Extension Manager
 
