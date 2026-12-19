@@ -559,7 +559,19 @@ git clone "https://github.com/zsh-users/zsh-syntax-highlighting.git" "${ZSH_CUST
 git clone "https://github.com/zsh-users/zsh-autosuggestions.git" "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
 
 # Update bashrc
-echo -e "\n# Start ZSH\nif [ -t 1 ];\nthen\n  exec zsh\nfi" >> ~/.bashrc
+if ! grep -qF '# Start ZSH' "$HOME/.bashrc" 2>/dev/null;
+then
+    printf '\n# Start ZSH\nif [[ -t 1 ]];\nthen\n    exec zsh\nfi\n' >> "$HOME/.bashrc"
+fi
+
+# Backup p10k.zsh
+if [ -f "~/.p10k.zsh" ];
+then
+    mv "~/.p10k.zsh" "~/.p10k.bak"
+fi
+
+# Download p10k.zsh
+wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/home/p10k.zsh" -O- | tee "~/.p10k.zsh" > /dev/null
 
 # Backup zshrc
 if [ -f ~/.zshrc ];
@@ -591,8 +603,20 @@ git clone "https://github.com/zsh-users/zsh-syntax-highlighting.git" /root/.oh-m
 git clone "https://github.com/zsh-users/zsh-autosuggestions.git" /root/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 
 # Update bashrc
-echo -e "\n# Start ZSH\nif [ -t 1 ];\nthen\n  exec zsh\nfi" >> /root/.bashrc
+if ! grep -qF "# Start ZSH" "/root/.bashrc" 2>/dev/null;
+then
+    printf "\n# Start ZSH\nif [[ -t 1 ]];\nthen\n    exec zsh\nfi\n" >> "/root/.bashrc"
+fi
 
+# Backup p10k.zsh
+if [ -f "/root/.p10k.zsh" ];
+then
+    mv "/root/.p10k.zsh" "/root/.p10k.bak"
+fi
+
+# Download p10k.zsh
+wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/root/p10k.zsh" -O- | tee "/root/.p10k.zsh" > /dev/null
+    
 # Backup zshrc
 if [ -f /root/.zshrc ];
 then

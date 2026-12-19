@@ -262,6 +262,12 @@ aptinstall()
 # Usage: userconfirm PROMPT
 userconfirm()
 {
+    # Define `orange`
+    orange='\033[38;5;208m'
+
+    # Define `reset`
+    reset='\033[0m'
+
     # Define `prompt`
     local prompt="$1"
 
@@ -273,7 +279,7 @@ userconfirm()
         return 0
     fi
 
-    read -r -p "$prompt [y/N]: " reply
+    read -r -p "${orange}[$(date +%H:%M:%S)]${reset} ${prompt} [y/N]: " reply
     [[ "$reply" =~ ^[Yy]$ ]]
 }
 
@@ -856,7 +862,19 @@ customterminal()
     git clone "https://github.com/zsh-users/zsh-autosuggestions" "${ZSH_CUSTOM:-"$HOME/.oh-my-zsh/custom"}/plugins/zsh-autosuggestions"
 
     # Update bashrc
-    echo -e "\n# Start ZSH\nif [ -t 1 ];\nthen\n  exec zsh\nfi" >> "$HOME/.bashrc"
+    if ! grep -qF '# Start ZSH' "$HOME/.bashrc" 2>/dev/null;
+    then
+        printf '\n# Start ZSH\nif [[ -t 1 ]];\nthen\n    exec zsh\nfi\n' >> "$HOME/.bashrc"
+    fi
+
+    # Backup p10k.zsh
+    if [ -f "$HOME/.p10k.zsh" ];
+    then
+        mv "$HOME/.p10k.zsh" "$HOME/.p10k.bak"
+    fi
+
+    # Download p10k.zsh
+    wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/home/p10k.zsh" -O- | tee "$HOME/.p10k.zsh" > /dev/null
 
     # Backup zshrc
     if [ -f "$HOME/.zshrc" ];
@@ -893,7 +911,19 @@ customterminal()
     git clone "https://github.com/zsh-users/zsh-autosuggestions.git" "/root/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
 
     # Update bashrc
-    echo -e "\n# Start ZSH\nif [ -t 1 ];\nthen\n  exec zsh\nfi" >> "/root/.bashrc"
+    if ! grep -qF "# Start ZSH" "/root/.bashrc" 2>/dev/null;
+    then
+        printf "\n# Start ZSH\nif [[ -t 1 ]];\nthen\n    exec zsh\nfi\n" >> "/root/.bashrc"
+    fi
+
+    # Backup p10k.zsh
+    if [ -f "/root/.p10k.zsh" ];
+    then
+        mv "/root/.p10k.zsh" "/root/.p10k.bak"
+    fi
+
+    # Download p10k.zsh
+    wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/root/p10k.zsh" -O- | tee "/root/.p10k.zsh" > /dev/null
 
     # Backup zshrc
     if [ -f "/root/.zshrc" ];
@@ -1042,11 +1072,11 @@ hackingtools()
         # Wpscan package
         gem install --user-install wpscan
 
-        grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.bashrc" 2>/dev/null || echo "\n# Gem path\nexport PATH=\"$gembin:\$PATH\"" >> "$HOME/.bashrc"
+        grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.bashrc" 2>/dev/null || printf '\n# WPScan fix\nexport PATH="%s:$PATH"\n' "$gembin" >> "$HOME/.bashrc"
         if [[ -f "$HOME/.zshrc" ]];
         then
-            grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.zshrc" || echo "\n# Gem path\nexport PATH=\"$gembin:\$PATH\"" >> "$HOME/.zshrc"
-        fi        
+            grep -qxF "export PATH=\"$gembin:\$PATH\"" "$HOME/.zshrc" || printf '\n# WPScan fix\nexport PATH="%s:$PATH"\n' "$gembin" >> "$HOME/.zshrc"
+        fi    
         log "Wpscan installed"
 
         # Zaproxy package
