@@ -94,6 +94,8 @@ Finally, remove leftover Snap directories:
 
 ```bash
 sudo rm -rf /usr/share/hplip
+sudo rm -f /etc/hp/hplip.conf
+sudo rm -f /etc/sane.d/dll.d/hplip
 ```
 
 Remove dependencies that are no longer needed and clean the package cache:
