@@ -262,12 +262,6 @@ aptinstall()
 # Usage: userconfirm PROMPT
 userconfirm()
 {
-    # Define `orange`
-    orange='\033[38;5;208m'
-
-    # Define `reset`
-    reset='\033[0m'
-
     # Define `prompt`
     local prompt="$1"
 
@@ -279,7 +273,7 @@ userconfirm()
         return 0
     fi
 
-    read -r -p "${orange}[$(date +%H:%M:%S)]${reset} ${prompt} [y/N]: " reply
+    read -r -p "[$(date +%H:%M:%S)] ${prompt} [y/N]: " reply
     [[ "$reply" =~ ^[Yy]$ ]]
 }
 
