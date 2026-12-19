@@ -507,8 +507,9 @@ cleanup()
 
     if userconfirm "Purge all HPlip packages?";
     then
-        aptpurge 'hplip' --autoremove
+        aptpurge 'hplip hplip-data hplip-gui printer-driver-hpcups printer-driver-postscript-hp' --autoremove
         aptautoremove && aptclean && aptautoclean
+        runexec "/usr/share/hplip"
         log "HPlip packages removed"
     fi
 

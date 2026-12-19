@@ -84,10 +84,16 @@ rm -rf ~/.config/libreoffice ~/.cache/libreoffice ~/.local/share/libreoffice
 
 HPLIP (HP Linux Imaging and Printing) provides drivers and utilities for HP printers and scanners. If you no longer use an HP device, you can remove the HPLIP packages and their associated HP printer drivers.
 
-To completely remove the HPLIP package from your system, run the following command:
+To completely remove the HPLIP packages from your system, run the following command:
 
 ```bash
-sudo apt -y purge 'hplip'
+sudo apt -y purge 'hplip hplip-data hplip-gui printer-driver-hpcups printer-driver-postscript-hp'
+```
+
+Finally, remove leftover Snap directories:
+
+```bash
+sudo rm -rf /usr/share/hplip
 ```
 
 Remove dependencies that are no longer needed and clean the package cache:
@@ -616,7 +622,7 @@ fi
 
 # Download p10k.zsh
 wget -q "https://raw.githubusercontent.com/neoslab/ghostlinux/main/root/p10k.zsh" -O- | tee "/root/.p10k.zsh" > /dev/null
-    
+
 # Backup zshrc
 if [ -f /root/.zshrc ];
 then
