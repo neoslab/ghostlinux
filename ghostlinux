@@ -760,7 +760,7 @@ libspacks()
         ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc \
         net-tools ninja-build okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
         software-properties-common software-properties-gtk sqlitebrowser subversion synaptic terminator \
-        trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps xterm zsh
+        trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps zsh
         log "Core applications installed"
     fi
 

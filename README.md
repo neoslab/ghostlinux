@@ -435,7 +435,7 @@ sudo apt -y install apt-transport-https build-essential ca-certificates cmake cu
 ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc \
 net-tools ninja-build okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
 software-properties-common software-properties-gtk sqlitebrowser subversion synaptic terminator \
-trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps xterm zsh
+trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps zsh
 ```
 
 ## 8.4 Install GNOME utilities
