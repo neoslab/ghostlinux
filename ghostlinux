@@ -756,11 +756,11 @@ libspacks()
 
     if userconfirm "Install core applications and utilities?";
     then
-        aptinstall apt-transport-https build-essential ca-certificates cmake curl easyeffects easytag \
-        ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc \
-        net-tools ninja-build okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
-        software-properties-common software-properties-gtk sqlitebrowser subversion synaptic terminator \
-        trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps zsh
+	aptinstall apt-transport-https build-essential ca-certificates cmake curl easyeffects easytag \
+	ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc \
+	net-tools ninja-build nvme-cli okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
+	software-properties-common software-properties-gtk sqlitebrowser subversion synaptic terminator \
+	trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps zsh
         log "Core applications installed"
     fi
 

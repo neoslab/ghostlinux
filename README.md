@@ -433,7 +433,7 @@ This package group provides the essential applications and command-line utilitie
 ```bash
 sudo apt -y install apt-transport-https build-essential ca-certificates cmake curl easyeffects easytag \
 ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc \
-net-tools ninja-build okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
+net-tools ninja-build nvme-cli okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
 software-properties-common software-properties-gtk sqlitebrowser subversion synaptic terminator \
 trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps zsh
 ```
