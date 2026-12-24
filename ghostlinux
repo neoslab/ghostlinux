@@ -537,7 +537,7 @@ removesnap()
     then
         warn "Snap is not installed — Skipping"
     else
-        if userconfirm "Remove ALL snap packages except snapd, then remove snapd?";
+        if userconfirm "Remove all snaps packages then remove snapd?";
         then
             runexec snap remove --purge $(snap list | awk 'NR>1 && $1!="snapd" {print $1}')
             runexec snap remove --purge snapd

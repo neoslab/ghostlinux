@@ -410,8 +410,8 @@ Build a development workstation by installing common libraries, fonts, programmi
 Install the libraries commonly required to build, compile, or run software:
 
 ```bash
-sudo apt -y install libclang-dev libffi-dev libfuse2t64 libgl1 libssl-dev libudev-dev \
-libutempter0 libxcb-cursor0 libxkbcommon-x11-0 zlib1g-dev
+sudo apt -y install libclang-dev libdbus-1-3 libegl1 libffi-dev libfontconfig1 libfuse2t64 libgl1 libssl-dev \
+libudev-dev libutempter0 libxcb-cursor0 libxkbcommon-x11-0 libxkbcommon0 zlib1g-dev
 ```
 
 *(Note: On older Ubuntu releases prior to 24.04, replace `libfuse2t64` with `libfuse2`.)*
@@ -431,11 +431,11 @@ sudo apt -y install fonts-dejavu fonts-powerline
 This package group provides the essential applications and command-line utilities required for everyday workstation use. It includes development tools, multimedia software, file management applications, desktop utilities, and general-purpose system components.
 
 ```bash
-sudo apt -y install apt-transport-https build-essential ca-certificates cmake curl easyeffects easytag \
-ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc \
-net-tools ninja-build nvme-cli okular poedit pkg-config protobuf-compiler ruby-dev secure-delete shutter \
-software-properties-common software-properties-gtk sqlitebrowser subversion synaptic terminator \
-trash-cli tree ubuntu-restricted-extras update-manager virtualbox vlc wget xbitmaps zsh
+sudo apt -y install apt-transport-https build-essential ca-certificates ccache cmake curl dpkg-dev easyeffects easytag \
+ffmpeg filezilla flatpak g++ gettext gimp git golang gparted hyphen-pl inkscape kdenlive keepassxc net-tools ninja-build \
+nvme-cli okular patchelf pkg-config poedit protobuf-compiler ruby-dev secure-delete shutter software-properties-common \
+software-properties-gtk sqlitebrowser subversion synaptic terminator trash-cli tree ubuntu-restricted-extras update-manager \
+virtualbox vlc wget xbitmaps zsh
 ```
 
 ## 8.4 Install GNOME utilities
