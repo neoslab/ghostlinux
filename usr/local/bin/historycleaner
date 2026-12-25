@@ -1,0 +1,276 @@
+#!/usr/bin/env bash
+set -o errexit
+set -o pipefail
+
+# Global cleanup status
+FAILED=0
+
+# --------------------------------------
+# Validate HOME directory
+# --------------------------------------
+checkhome()
+{
+    if ((EUID == 0));
+    then
+        echo "Error: Run this script as your regular user, without sudo."
+        return 1
+    fi
+
+    if [[ -z "${HOME:-}" || "$HOME" != /* || ! -d "$HOME" ||
+          "$HOME" -ef / || "$HOME" -ef /root ]];
+    then
+        echo "Error: Invalid HOME directory."
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Check required commands
+# --------------------------------------
+checkcommands()
+{
+    local cmd
+
+    for cmd in sudo bash truncate rm;
+    do
+        if ! command -v "$cmd" >/dev/null 2>&1;
+        then
+            echo "Error: Required command not found: $cmd"
+            return 1
+        fi
+    done
+
+    return 0
+}
+
+# --------------------------------------
+# Display cleanup environment
+# --------------------------------------
+warnshow()
+{
+    echo
+    echo "======================================"
+    echo "      HISTORYCLEANER - WARNING"
+    echo "======================================"
+    echo
+    echo "User: ${USER:-unknown}"
+    echo "HOME: $HOME"
+    echo
+    echo "The contents of these files will be erased:"
+    echo "  - $HOME/.bash_history"
+    echo "  - $HOME/.zsh_history"
+    echo "  - /root/.bash_history"
+    echo "  - /root/.zsh_history"
+    echo
+    echo "These files will be deleted:"
+    echo "  - $HOME/.zcompdump"
+    echo "  - /root/.zcompdump"
+    echo
+    echo "WARNING: This operation is irreversible!"
+    echo "Missing files will be skipped."
+    echo
+}
+
+# --------------------------------------
+# Confirmation prompt
+# --------------------------------------
+cleanconfirm()
+{
+    local confirm
+
+    if ! read -r -p "Are you sure? [y/N]: " confirm ||
+       [[ "$confirm" != "y" ]];
+    then
+        echo "Aborted."
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Request sudo authentication
+# --------------------------------------
+checksudo()
+{
+    echo
+    echo "Requesting sudo authorization..."
+
+    if ! sudo -k || ! sudo -v;
+    then
+        echo "Error: Unable to authenticate with sudo."
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Cleanup helper
+# --------------------------------------
+cleanstep()
+{
+    local description="$1"
+    shift
+
+    echo
+    echo "$description"
+
+    if "$@";
+    then
+        echo "Done."
+    else
+        echo "Error: Cleanup step failed!"
+        FAILED=1
+    fi
+}
+
+# --------------------------------------
+# Truncate or remove a single file
+# --------------------------------------
+cleanfile()
+{
+    local action="$1"
+    local target="$2"
+
+    if [[ -L "$target" ]];
+    then
+        echo "Error: Refusing symbolic link: $target"
+        return 1
+    fi
+
+    if [[ ! -e "$target" ]];
+    then
+        echo "Skipped (not found): $target"
+        return 0
+    fi
+
+    if [[ ! -f "$target" ]];
+    then
+        echo "Error: Not a regular file: $target"
+        return 1
+    fi
+
+    case "$action" in
+        empty)
+            if truncate --no-create --size=0 -- "$target";
+            then
+                echo "Emptied: $target"
+            else
+                echo "Error: Unable to empty: $target"
+                return 1
+            fi
+            ;;
+        remove)
+            if rm -f -- "$target";
+            then
+                echo "Removed: $target"
+            else
+                echo "Error: Unable to remove: $target"
+                return 1
+            fi
+            ;;
+        *)
+            echo "Error: Unsupported cleanup action: $action"
+            return 1
+            ;;
+    esac
+
+    return 0
+}
+
+# --------------------------------------
+# Cleanup files in a home directory
+# --------------------------------------
+cleanhome()
+{
+    local targethome="$1"
+    local result=0
+
+    if [[ ! -d "$targethome" ]];
+    then
+        echo "Error: Invalid cleanup directory: $targethome"
+        return 1
+    fi
+
+    cleanfile empty "$targethome/.bash_history" || result=1
+    cleanfile empty "$targethome/.zsh_history" || result=1
+    cleanfile remove "$targethome/.zcompdump" || result=1
+
+    return "$result"
+}
+
+# --------------------------------------
+# Cleanup regular user's files
+# --------------------------------------
+cleanuser()
+{
+    cleanhome "$HOME"
+}
+
+# --------------------------------------
+# Cleanup root's files using sudo
+# --------------------------------------
+cleanroot()
+{
+    sudo -u root -- bash -c "$(declare -f cleanfile cleanhome)
+    cleanhome /root"
+}
+
+# --------------------------------------
+# Final cleanup report
+# --------------------------------------
+reportshow()
+{
+    echo
+    echo "=========================================="
+
+    if ((FAILED == 0));
+    then
+        echo "History cleanup completed successfully!"
+    else
+        echo "History cleanup completed with errors."
+        echo "Please inspect the output above."
+    fi
+
+    echo "=========================================="
+    echo
+}
+
+# --------------------------------------
+# Main execution
+# --------------------------------------
+historycleaner()
+{
+    checkhome || return 1
+    checkcommands || return 1
+
+    warnshow
+    cleanconfirm || return 1
+    checksudo || return 1
+
+    echo
+    echo "Starting history cleanup..."
+
+    cleanstep "Cleaning user files..." cleanuser
+    cleanstep "Cleaning root files..." cleanroot
+
+    reportshow
+
+    echo "Exiting in 2 seconds..."
+    sleep 2
+
+    return "$FAILED"
+}
+
+# --------------------------------------
+# Main entry point
+# --------------------------------------
+main()
+{
+    historycleaner
+}
+
+main "$@"

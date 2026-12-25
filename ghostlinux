@@ -1233,6 +1233,10 @@ extrasapps()
         runexec chmod +x "/usr/local/bin/dockwasher"
         log "Dockwasher installed"
 
+        wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/refs/heads/main/usr/local/bin/historycleaner" | runexec tee "/usr/local/bin/historycleaner" >/dev/null
+        runexec chmod +x "/usr/local/bin/historycleaner"
+        log "Historycleaner installed"
+
         wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/refs/heads/main/usr/local/bin/vboxcleaner" | runexec tee "/usr/local/bin/vboxcleaner" >/dev/null
         runexec chmod +x "/usr/local/bin/vboxcleaner"
         log "Vboxcleaner installed"

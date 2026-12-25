@@ -1297,6 +1297,9 @@ The following commands download and install the system maintenance scripts, maki
 wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/main/usr/local/bin/dockwasher" | sudo tee /usr/local/bin/dockwasher > /dev/null
 sudo chmod +x /usr/local/bin/dockwasher
 
+wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/main/usr/local/bin/historycleaner" | sudo tee /usr/local/bin/historycleaner > /dev/null
+sudo chmod +x /usr/local/bin/historycleaner
+
 wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/main/usr/local/bin/vboxcleaner" | sudo tee /usr/local/bin/vboxcleaner > /dev/null
 sudo chmod +x /usr/local/bin/vboxcleaner
 

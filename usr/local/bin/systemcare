@@ -21,6 +21,7 @@ OPERAFILES="/etc/apt/sources.list.d/opera-stable.sources"
 ARCHFILES=(
     "/etc/apt/sources.list.d/google-chrome.sources"
     "/etc/apt/sources.list.d/docker.sources"
+    "/etc/apt/sources.list.d/gierens.source"
 )
 
 # Define updated default value
