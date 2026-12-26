@@ -1241,6 +1241,10 @@ extrasapps()
         runexec chmod +x "/usr/local/bin/vboxcleaner"
         log "Vboxcleaner installed"
 
+        wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/refs/heads/main/usr/local/bin/sshcleaner" | runexec tee "/usr/local/bin/sshcleaner" >/dev/null
+        runexec chmod +x "/usr/local/bin/sshcleaner"
+        log "Sshcleaner installed"
+
         wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/refs/heads/main/usr/local/bin/systemcare" | runexec tee "/usr/local/bin/systemcare" >/dev/null
         runexec chmod +x "/usr/local/bin/systemcare"
         log "Systemcare installed"

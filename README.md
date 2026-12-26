@@ -1303,6 +1303,9 @@ sudo chmod +x /usr/local/bin/historycleaner
 wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/main/usr/local/bin/vboxcleaner" | sudo tee /usr/local/bin/vboxcleaner > /dev/null
 sudo chmod +x /usr/local/bin/vboxcleaner
 
+wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/main/usr/local/bin/sshcleaner" | sudo tee /usr/local/bin/sshcleaner > /dev/null
+sudo chmod +x /usr/local/bin/sshcleaner
+
 wget -qO- "https://raw.githubusercontent.com/neoslab/ghostlinux/main/usr/local/bin/systemcare" | sudo tee /usr/local/bin/systemcare > /dev/null
 sudo chmod +x /usr/local/bin/systemcare
 ```

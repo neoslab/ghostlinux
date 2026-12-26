@@ -1,0 +1,270 @@
+
+#!/usr/bin/env bash
+set -o errexit
+set -o pipefail
+
+# Global cleanup status
+FAILED=0
+
+# --------------------------------------
+# Validate HOME directory
+# --------------------------------------
+checkhome()
+{
+    if ((EUID == 0));
+    then
+        echo "Error: Run this script as your regular user, without sudo."
+        return 1
+    fi
+
+    if [[ -z "${HOME:-}" || "$HOME" != /* || ! -d "$HOME" ||
+          "$HOME" -ef / || "$HOME" -ef /root ]];
+    then
+        echo "Error: Invalid HOME directory."
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Check required commands
+# --------------------------------------
+checkcommands()
+{
+    local cmd
+
+    for cmd in sudo bash rm sleep;
+    do
+        if ! command -v "$cmd" >/dev/null 2>&1;
+        then
+            echo "Error: Required command not found: $cmd"
+            return 1
+        fi
+    done
+
+    return 0
+}
+
+# --------------------------------------
+# Display cleanup environment
+# --------------------------------------
+warnshow()
+{
+    echo
+    echo "======================================"
+    echo "        SSHCLEANER - WARNING"
+    echo "======================================"
+    echo
+    echo "User: ${USER:-unknown}"
+    echo "HOME: $HOME"
+    echo
+    echo "These directories will be deleted:"
+    echo "  - $HOME/.ssh"
+    echo "  - /root/.ssh"
+    echo
+    echo "All directory contents will be deleted, including:"
+    echo "  - SSH private keys"
+    echo "  - SSH public keys"
+    echo "  - SSH authorized keys"
+    echo "  - SSH known hosts"
+    echo "  - SSH configuration files"
+    echo
+    echo "WARNING: This operation is irreversible!"
+    echo "WARNING: You may lose remote SSH access!"
+    echo "Missing directories will be skipped."
+    echo
+}
+
+# --------------------------------------
+# Confirmation prompt
+# --------------------------------------
+cleanconfirm()
+{
+    local confirm
+
+    if ! read -r -p "Are you sure? [y/N]: " confirm ||
+       [[ "$confirm" != "y" ]];
+    then
+        echo "Aborted."
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Request sudo authentication
+# --------------------------------------
+checksudo()
+{
+    echo
+    echo "Requesting sudo authorization..."
+
+    if ! sudo -k || ! sudo -v;
+    then
+        echo "Error: Unable to authenticate with sudo."
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Cleanup helper
+# --------------------------------------
+cleanstep()
+{
+    local description="$1"
+    shift
+
+    echo
+    echo "$description"
+
+    if "$@";
+    then
+        echo "Done."
+    else
+        echo "Error: Cleanup step failed!"
+        FAILED=1
+    fi
+}
+
+# --------------------------------------
+# Remove a single SSH directory
+# --------------------------------------
+cleandir()
+{
+    local target="$1"
+
+    if [[ -z "$target" || "$target" != /* ||
+          "${target##*/}" != ".ssh" ]];
+    then
+        echo "Error: Invalid cleanup target: $target"
+        return 1
+    fi
+
+    if [[ -L "$target" ]];
+    then
+        echo "Error: Refusing symbolic link: $target"
+        return 1
+    fi
+
+    if [[ ! -e "$target" ]];
+    then
+        echo "Skipped (not found): $target"
+        return 0
+    fi
+
+    if [[ ! -d "$target" ]];
+    then
+        echo "Error: Not a directory: $target"
+        return 1
+    fi
+
+    if rm -rf --one-file-system -- "$target";
+    then
+        if [[ -e "$target" || -L "$target" ]];
+        then
+            echo "Error: Directory still exists: $target"
+            return 1
+        fi
+
+        echo "Removed: $target"
+    else
+        echo "Error: Unable to remove: $target"
+        return 1
+    fi
+
+    return 0
+}
+
+# --------------------------------------
+# Cleanup SSH directory in a home
+# --------------------------------------
+cleanhome()
+{
+    local targethome="$1"
+
+    if [[ -z "$targethome" || "$targethome" != /* ||
+          ! -d "$targethome" || "$targethome" -ef / ]];
+    then
+        echo "Error: Invalid cleanup directory: $targethome"
+        return 1
+    fi
+
+    cleandir "$targethome/.ssh"
+}
+
+# --------------------------------------
+# Cleanup regular user's SSH directory
+# --------------------------------------
+cleanuser()
+{
+    cleanhome "$HOME"
+}
+
+# --------------------------------------
+# Cleanup root's SSH directory using sudo
+# --------------------------------------
+cleanroot()
+{
+    sudo -u root -- bash -c "$(declare -f cleandir cleanhome)
+    cleanhome /root"
+}
+
+# --------------------------------------
+# Final cleanup report
+# --------------------------------------
+reportshow()
+{
+    echo
+    echo "=========================================="
+
+    if ((FAILED == 0));
+    then
+        echo "SSH cleanup completed successfully!"
+    else
+        echo "SSH cleanup completed with errors."
+        echo "Please inspect the output above."
+    fi
+
+    echo "=========================================="
+    echo
+}
+
+# --------------------------------------
+# Main execution
+# --------------------------------------
+sshcleaner()
+{
+    checkhome || return 1
+    checkcommands || return 1
+
+    warnshow
+    cleanconfirm || return 1
+    checksudo || return 1
+
+    echo
+    echo "Starting SSH cleanup..."
+
+    cleanstep "Cleaning user SSH directory..." cleanuser
+    cleanstep "Cleaning root SSH directory..." cleanroot
+
+    reportshow
+
+    echo "Exiting in 2 seconds..."
+    sleep 2
+
+    return "$FAILED"
+}
+
+# --------------------------------------
+# Main entry point
+# --------------------------------------
+main()
+{
+    sshcleaner
+}
+
+main "$@"
